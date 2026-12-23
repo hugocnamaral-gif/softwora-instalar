@@ -390,7 +390,7 @@ window.CLINIA=window.CLINIA||{};(function(C){'use strict';C.VERSAO='2026-11-17 0
       });
     }
     tabelas.medicoes = [];
-    med('m-joao-eva', 'ut-joao', 'ep-joao', 'eva_dor', 'Dor (EVA)', '0-10', 'menor_melhor', [{ v: 7, d: -38 }, { v: 5, d: -20 }, { v: 4, d: -6 }]);
+    med('m-joao-eva', 'ut-joao', 'ep-joao', 'eva', 'Dor (EVA)', '0-10', 'menor_melhor', [{ v: 7, d: -38 }, { v: 5, d: -20 }, { v: 4, d: -6 }]);
     med('m-joao-odi', 'ut-joao', 'ep-joao', 'odi', 'Incapacidade (ODI)', '%', 'menor_melhor', [{ v: 44, d: -38 }, { v: 30, d: -10 }]);
     med('m-ana-forca', 'ut-ana', 'ep-ana', 'forca_quad', 'Força do quadricípite', 'Oxford 0-5', 'maior_melhor', [{ v: 2, d: -53 }, { v: 3, d: -25 }, { v: 4, d: -5 }]);
     med('m-ana-adm', 'ut-ana', 'ep-ana', 'adm_joelho', 'Flexão do joelho', 'graus', 'maior_melhor', [{ v: 80, d: -53 }, { v: 110, d: -20 }, { v: 122, d: -4 }]);
@@ -412,6 +412,15 @@ window.CLINIA=window.CLINIA||{};(function(C){'use strict';C.VERSAO='2026-11-17 0
       });
     });
     /* A Sofia (pediátrica) fica sem consentimento, para a lista de pendentes ter conteúdo. */
+
+    tabelas.utente_alergias = [
+      { id: 'al-1', clinica_id: ID.clinica, utente_id: 'ut-manuel', substancia: 'Ácido acetilsalicílico', reacao: 'Urticária', tipo_reacao: 'alergia', gravidade: 'moderada', origem: 'referida', desde: null, ativa: true, notas: '', utente_nome: 'Manuel Teixeira' },
+      { id: 'al-2', clinica_id: ID.clinica, utente_id: 'ut-ana', substancia: 'Iodo (contraste)', reacao: 'Prurido', tipo_reacao: 'alergia', gravidade: 'ligeira', origem: 'referida', desde: null, ativa: true, notas: '', utente_nome: 'Ana Sousa' },
+    ];
+    tabelas.utente_medicacao = [
+      { id: 'me-1', clinica_id: ID.clinica, utente_id: 'ut-manuel', medicamento: 'Clopidogrel', dosagem: '75 mg', frequencia: '1x/dia', inicio: dia(-120), fim: null, prescritor: 'Médico assistente', notas: '', utente_nome: 'Manuel Teixeira' },
+      { id: 'me-2', clinica_id: ID.clinica, utente_id: 'ut-manuel', medicamento: 'Atorvastatina', dosagem: '20 mg', frequencia: '1x/dia (noite)', inicio: dia(-120), fim: null, prescritor: 'Médico assistente', notas: '', utente_nome: 'Manuel Teixeira' },
+    ];
 
     tabelas.audit_log = [];
     tabelas.media = [];
@@ -525,6 +534,9 @@ window.CLINIA=window.CLINIA||{};(function(C){'use strict';C.VERSAO='2026-11-17 0
     });
   }
 
+  function vwUtenteAlergias() { return tabela('utente_alergias').slice(); }
+  function vwUtenteMedicacaoAtiva() { return tabela('utente_medicacao').filter(function (m) { return !m.fim; }); }
+
   var VISTAS = {
     vw_meu_contexto: vwMeuContexto,
     vw_episodio_resumo: vwEpisodioResumo,
@@ -533,7 +545,9 @@ window.CLINIA=window.CLINIA||{};(function(C){'use strict';C.VERSAO='2026-11-17 0
     vw_objetivos_em_risco: vwObjetivosEmRisco,
     vw_assiduidade_utente: vwAssiduidade,
     vw_utentes_sem_consentimento: vwUtentesSemConsentimento,
-    vw_seguranca_utente: vwSegurancaUtente
+    vw_seguranca_utente: vwSegurancaUtente,
+    vw_utente_alergias: vwUtenteAlergias,
+    vw_utente_medicacao_ativa: vwUtenteMedicacaoAtiva
   };
 
   function aplicarConsulta(nome, consulta) {
