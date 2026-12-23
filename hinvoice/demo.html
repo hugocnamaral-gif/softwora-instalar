@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demonstração · Hinvoice</title>
-<meta name="description" content="Hinvoice — faturação certificada pela AT. Demonstração com empresa fictícia; nada é comunicado à AT.">
+<meta name="description" content="Hinvoice — faturação para Portugal. Demonstração com empresa fictícia; nada é comunicado à AT.">
 <link rel="icon" href="logotipo.svg">
 <style>
 :root{--bg:#F5F3FB;--card:#fff;--ink:#1B1030;--mut:#6B5B86;--line:#E6E0F2;--cor:#6D28D9;--cor-soft:#F0EAFB;--ok:#15803D;--ok-soft:#E7F6ED;--warn:#9A5B00}
@@ -176,7 +176,7 @@ function pintarEmitidos(destaque){
    +'<div class="kv"><span>Total</span><span><b>'+eur(destaque.total)+'</b></span></div>'
    +'<div style="margin-top:8px"><span class="atcud">ATCUD:'+esc(destaque.atcud)+'</span></div>'
    +'<div class="qr">'+qr(destaque.seed)+'<div class="sm mut">Código QR e ATCUD<br>(demonstração, não válidos)</div></div>'
-   +'<p class="sm mut" style="margin:10px 0 0">Processado por programa certificado — <b>demonstração, sem n.º de certificado</b>.</p></div>';
+   +'<p class="sm mut" style="margin:10px 0 0"><b>Documento de demonstração, sem valor fiscal.</b></p></div>';
  }
  var e=$("#emitidos");
  e.innerHTML=S.emitidos.map(function(d){
