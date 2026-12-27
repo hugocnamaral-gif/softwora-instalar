@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: JavaScript syntax check (node --check)
+        run: |
+          fail=0
+          mapfile -t files < <(find . -name '*.js' -not -path './node_modules/*' -not -path './.git/*')
+          if [ ${#files[@]} -eq 0 ]; then echo "No JS files found"; else
+            for f in "${files[@]}"; do
+              if node --check "$f"; then echo "ok   $f"; else echo "FAIL $f"; fail=1; fi
+            done
+          fi
+          exit $fail
+      - name: HTML parse check
+        run: |
+          python3 - <<'PY'
+          import sys, glob
+          from html.parser import HTMLParser
+          files = [f for f in glob.glob('**/*.html', recursive=True) if 'node_modules/' not in f]
+          if not files:
+              print('No HTML files found'); sys.exit(0)
+          bad = 0
+          for f in files:
+              try:
+                  HTMLParser().feed(open(f, encoding='utf-8', errors='replace').read())
+                  print('ok  ', f)
+              except Exception as e:
+                  print('FAIL', f, e); bad += 1
+          sys.exit(1 if bad else 0)
+          PY
